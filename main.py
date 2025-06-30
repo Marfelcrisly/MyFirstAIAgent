@@ -16,18 +16,17 @@ if api_key is None:
 client = OpenAI(api_key=api_key)
 
 # 2. Fungsi utama untuk berinteraksi dengan model AI
-def ask_ai_agent(prompt):
+def ask_ai_agent(prompt, role="Anda adalah agen AI yang ramah dan membantu."):
     """
-    Mengirimkan prompt ke model AI dan mengembalikan respons.
+    Mengirimkan prompt ke model AI dengan role (peran) tertentu dan mengembalikan respons.
     """
     print(f"Agen AI sedang memproses pertanyaan: '{prompt}'...")
     try:
         # Kirim permintaan ke API OpenAI
         response = client.chat.completions.create(
-            # Anda bisa coba model 'gpt-4o-mini' atau 'gpt-3.5-turbo'
-            model="gpt-4o-mini",
+            model="gpt-4o-mini", # Anda bisa coba model 'gpt-4o-mini' atau 'gpt-3.5-turbo'
             messages=[
-                {"role": "system", "content": "Anda adalah agen AI yang ramah dan membantu."},
+                {"role": "system", "content": role},
                 {"role": "user", "content": prompt}
             ],
             temperature=0.7 # Mengatur kreativitas jawaban (0.0-1.0)
